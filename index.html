@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+</head>
+<body>
+
+<div class="caixa-menu">
+
+  <!-- SIDEBAR -->
+  <aside class="menu">
+    <h2><i class="ri-headphone-line"> Evi <i class="ri-music-fill"></i></i></h2>
+    <ul>
+      <li onclick="irHome()"><i class="ri-home-2-line"></i> Home</li>
+
+      <li>
+        <i class="ri-search-line"></i>
+        <input 
+          type="text" 
+          id="inputBusca" 
+          placeholder="Buscar..."
+          style="width: 140px; margin-top: 5px; border-radius: 5px; border: none; padding: 5px;"
+        >
+      </li>
+
+      <li onclick="verBiblioteca()"><i class="ri-book-shelf-line"></i> Biblioteca</li>
+      <li onclick="abrirFavoritos()"><i class="ri-heart-fill"></i> Favoritos</li>
+    </ul>
+
+    <div class="playlists">
+      <button onclick="abrirCaixaAlbum()">Criar Playlist</button>
+    </div>
+
+
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <header>
+      <h1>Playlists</h1>
+    </header>
+
+    <!-- MODAL ÁLBUM -->
+    <div id="caixaAlbum">
+      <div id="criarAlbum">
+        <h2>Álbum</h2>
+
+        <input type="file" id="inputCapa" accept="image/*" hidden>
+        <img id="previewCapa">
+        <button id="adicionarArquivo">+</button>
+
+        <input type="text" id="titulo" placeholder="Nome do álbum">
+        <textarea id="descricao" placeholder="Descrição"></textarea>
+
+        <button id="salvar">Salvar Álbum</button>
+      </div>
+    </div>
+
+    <!-- MODAL MÚSICA -->
+    <div id="caixaAdicionarMusica">
+      <div id="adicionarMusica">
+        <h3>Adicionar Música</h3>
+
+        <input type="text" id="linkMusica" placeholder="Link da música (.mp3)">
+        <input type="text" id="nomeMusica" placeholder="Nome da música">
+
+        <button id="addMusica">Salvar Música</button>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid" id="gridAlbuns"></div>
+
+    <!-- TELA DO ÁLBUM -->
+    <div id="telaAlbum" style="display: none;">
+      <button id="btnVoltar" onclick="voltar()">⬅ Voltar</button>
+
+      <div class="headerAlbum">
+        <img id="albumCapa">
+
+        <div class="infoAlbum">
+          <h2 id="albumTitulo"></h2>
+          <button id="btnAddMusicaAlbum">+ Adicionar Música</button>
+        </div>
+      </div>
+
+      <ul id="musicasAlbum"></ul>
+    </div>
+
+  </main>
+</div>
+
+<!-- PLAYER -->
+<footer class="player">
+  <p id="nomeAtual">Nenhuma música</p>
+  <audio id="playerAudio" controls></audio>
+</footer>
+
+<script type="module" src="main.js"></script>
+
+<script>
+function abrirCaixaAlbum() {
+  const caixa = document.getElementById("caixaAlbum");
+  caixa.style.display = caixa.style.display === "flex" ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>
